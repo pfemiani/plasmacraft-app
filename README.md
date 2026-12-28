@@ -153,7 +153,7 @@ pcraft materials                              # the material library
 pcraft cut part.dxf -m "mild 14ga" -o part.nc
 ```
 
-PlasmaCraft sets up `pcraft` itself as it starts (from 0.1.1-beta.4), and
+PlasmaCraft sets up `pcraft` itself as it starts (from 0.1.1-beta.6), and
 because it runs the installed app, updates keep it current:
 
 - **Mac** (the app in Applications): a link `~/.local/bin/pcraft`. If your
