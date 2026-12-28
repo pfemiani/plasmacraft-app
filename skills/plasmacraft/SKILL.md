@@ -14,16 +14,17 @@ command-line tool: run it with a command first.
 
 Use the first that works:
 
-1. `plasmacraft` on the PATH (`plasmacraft --version`).
-2. Mac: `/Applications/PlasmaCraft.app/Contents/MacOS/plasmacraft-app`
-3. Windows: `%LOCALAPPDATA%\Programs\PlasmaCraft\PlasmaCraft.exe`
-   (PowerShell: `& "$env:LOCALAPPDATA\Programs\PlasmaCraft\PlasmaCraft.exe"`).
-   It's a windowed program, so a terminal doesn't wait for it: run it
-   through a `plasmacraft.cmd` wrapper if the user has one, or pipe its
-   output (`| Out-String`) so the shell waits for it to finish.
-4. Linux: the `PlasmaCraft-…-linux-x86_64.AppImage` file, wherever the user
-   keeps it.
+1. `pcraft` (`pcraft --version`): the short command PlasmaCraft sets up
+   as it starts. On Windows it's `pcraft.cmd`, which a terminal waits for.
+2. `plasmacraft`, if the user made a link by that name.
+3. The app itself, with a command first:
+   - Mac: `/Applications/PlasmaCraft.app/Contents/MacOS/plasmacraft-app`
+   - Windows: `%LOCALAPPDATA%\Programs\PlasmaCraft\PlasmaCraft.exe`. It's
+     a windowed program, so a terminal doesn't wait for it: pipe its
+     output (`| Out-String` in PowerShell) so the shell waits.
+   - Linux: the `PlasmaCraft-…-linux-x86_64.AppImage` file.
 
+If none is found, ask the user to install PlasmaCraft and open it once.
 Below, `plasmacraft` means whichever of these was found. Every command
 takes `--json` for machine-readable output: prefer it when reading results.
 `plasmacraft help COMMAND` lists a command's options.

@@ -144,48 +144,46 @@ assistant to use it. Either way the assistant can import drawings, cut
 them, check and simulate the programs, nest, quote and write playback
 pages. Neither ever moves the machine: you load the program and run it.
 
-The installed app is also the command-line tool: give it a command first
-(this needs PlasmaCraft 0.1.1-beta.3 or newer). Where it is:
+The installed app is also the command-line tool, **`pcraft`**: open
+PlasmaCraft once, then in a **new** terminal window type
 
-| | The tool |
+```
+pcraft help                                   # every command
+pcraft materials                              # the material library
+pcraft cut part.dxf -m "mild 14ga" -o part.nc
+```
+
+PlasmaCraft sets up `pcraft` itself as it starts (from 0.1.1-beta.4), and
+because it runs the installed app, updates keep it current:
+
+- **Mac** (the app in Applications): a link `~/.local/bin/pcraft`. If your
+  shell doesn't already have `~/.local/bin` on its PATH, PlasmaCraft adds
+  one marked line to `~/.zprofile` (`~/.bash_profile` for bash).
+- **Windows:** `pcraft.cmd` in PlasmaCraft's folder, and that folder on
+  your PATH (the installer does this too, and uninstalling undoes it).
+- **Linux:** a link `~/.local/bin/pcraft` to the AppImage. Most systems
+  have that folder on the PATH; if yours doesn't, the app's Log says so.
+
+**Help › Command-Line Tool…** (in the File menu on Windows and Linux) shows
+where it is, and **Remove** takes it away for good, until you choose
+**Set Up** there.
+
+The tool also answers to the app's full path, which is what AI assistants
+are given below:
+
+| | The app |
 |---|---|
 | Mac | `/Applications/PlasmaCraft.app/Contents/MacOS/plasmacraft-app` |
 | Windows | `%LOCALAPPDATA%\Programs\PlasmaCraft\PlasmaCraft.exe` |
 | Linux | the `PlasmaCraft-…-linux-x86_64.AppImage` file |
 
-```
-plasmacraft-app materials                            # the material library
-plasmacraft-app cut part.dxf -m "mild 14ga" -o part.nc
-plasmacraft-app help                                 # every command
-```
-
-To type `plasmacraft` instead, link to it. On a Mac or Linux, a link named
-`plasmacraft` anywhere on your PATH (here `~/.local/bin`):
-
-```
-mkdir -p ~/.local/bin
-ln -s /Applications/PlasmaCraft.app/Contents/MacOS/plasmacraft-app ~/.local/bin/plasmacraft   # Mac
-ln -s ~/Applications/PlasmaCraft-…-linux-x86_64.AppImage ~/.local/bin/plasmacraft            # Linux: wherever you keep it
-```
-
-On Windows, make a file `plasmacraft.cmd` in a folder on your PATH,
-holding:
-
-```
-@"%LOCALAPPDATA%\Programs\PlasmaCraft\PlasmaCraft.exe" %*
-```
-
-Use it rather than `PlasmaCraft.exe` itself in a terminal: the app is a
-windowed program, so a terminal doesn't wait for it, and its output comes
-after the next prompt. Through `plasmacraft.cmd` (or with its output piped)
-the terminal waits, as for any other tool.
-
-Updates replace the app in place, so the tool and these links stay
-current.
+On Windows, use `pcraft` rather than `PlasmaCraft.exe` in a terminal: the
+app is a windowed program, so a terminal doesn't wait for it and its
+output comes after the next prompt.
 
 ### MCP server
 
-`plasmacraft mcp --allow FOLDER` is an MCP server on stdin and stdout. It
+`pcraft mcp --allow FOLDER` is an MCP server on stdin and stdout. It
 reads and writes files only inside the folders given with `--allow` (repeat
 it for more). Below, `~/PlasmaCraft` is the folder for your drawings and
 programs; use your own.
@@ -193,8 +191,10 @@ programs; use your own.
 **Claude Code:**
 
 ```
-claude mcp add plasmacraft -- /Applications/PlasmaCraft.app/Contents/MacOS/plasmacraft-app mcp --allow ~/PlasmaCraft
+claude mcp add plasmacraft -- pcraft mcp --allow ~/PlasmaCraft
 ```
+
+(or the app's full path in place of `pcraft`).
 
 **Claude Desktop:** in **Settings › Developer › Edit Config**
 (`claude_desktop_config.json`), then restart Claude:
