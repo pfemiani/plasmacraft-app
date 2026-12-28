@@ -1,0 +1,59 @@
+name: Publish
+# Signs and publishes a release that the Release workflow in the PlasmaCraft
+# code repository built. That workflow starts this one when it's run with
+# "publish"; it can also be started here by hand (Actions → Publish → Run
+# workflow) with a run's id, or "latest".
+#
+# It runs only once you approve it: the "release" environment requires your
+# review, and holds what it needs:
+#   MINISIGN_KEY       the release key (~/.minisign/plasmacraft.key)
+#   MINISIGN_PASSWORD  its password
+#   CODE_TOKEN         a token that reads the code repository and its runs
+# The signing is the code repository's scripts/release.sh, as on the Mac.
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: The Release run in pfemiani/plasmacraft (its id, or latest)
+        required: true
+        default: latest
+      notes:
+        description: What changed (the first line shows in the app after it updates)
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: macos-latest
+    environment: release
+    steps:
+      # The code repository, for release.sh and the commit the run built.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: pfemiani/plasmacraft
+          token: ${{ secrets.CODE_TOKEN }}
+          fetch-depth: 0
+          persist-credentials: true
+      # minisign 2, for the SLH-DSA key.
+      - run: brew install minisign
+      - name: Sign and publish
+        env:
+          GH_TOKEN: ${{ secrets.CODE_TOKEN }}
+          PLASMACRAFT_PUBLISH_TOKEN: ${{ github.token }}
+          MINISIGN_KEY: ${{ secrets.MINISIGN_KEY }}
+          MINISIGN_PASSWORD: ${{ secrets.MINISIGN_PASSWORD }}
+          RUN: ${{ inputs.run }}
+          NOTES: ${{ inputs.notes }}
+        run: |
+          umask 077
+          key="$RUNNER_TEMP/plasmacraft.key"
+          trap 'rm -f "$key" "$RUNNER_TEMP/plasmacraft.pub"' EXIT
+          printf '%s\n' "$MINISIGN_KEY" > "$key"
+          printf '%s\n' "$MINISIGN_PASSWORD" | minisign -R -s "$key" -p "$RUNNER_TEMP/plasmacraft.pub" > /dev/null
+          PLASMACRAFT_KEY="$key" scripts/release.sh "$RUN" --notes "$NOTES" --yes < /dev/null
