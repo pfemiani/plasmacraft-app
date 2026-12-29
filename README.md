@@ -116,6 +116,29 @@ torch), and keeps **STOP** in reach. Before cutting, check the warnings:
 when the torch goes left of X0 or below Y0, set the origin at least that
 far in from the plate's corner.
 
+### From Fusion
+
+PlasmaCraft has an add-in for Autodesk Fusion that puts a **Send to
+PlasmaCraft** button in Fusion, in the **Make** panel of the Utilities and
+Sheet Metal tabs. Select what to cut and click it: PlasmaCraft opens it as
+a new project, ready for Cut.
+
+- **Bodies** go as STEP, just the ones you selected, so sheet metal is
+  unfolded in PlasmaCraft with the material's bend allowance, and the job
+  sheet lists each bend.
+- **A component** goes with all of its bodies; **a sketch** goes as DXF;
+  with **nothing selected**, the whole design goes.
+- A part comes in as Fusion's **Top** view shows it if it lies flat, or as
+  the **Front** view shows it if it stands up (the **Right** view if it
+  faces sideways).
+
+What's sent is a temporary file, so the project opens unsaved: save it to
+keep it. To install the add-in, choose **Help › Fusion Add-In…** in
+PlasmaCraft and click **Install**, then restart Fusion (or run it from
+Utilities › Add-Ins). PlasmaCraft's updates keep it up to date, and
+**Remove** in the same place takes it out of Fusion. It works with Fusion
+on a Mac (from 0.1.1-beta.7); Windows is to come.
+
 ## iPhone and iPad remote
 
 A companion app watches the machine from your phone or iPad: it finds the
